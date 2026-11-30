@@ -41,6 +41,11 @@ dotnet test E2e4.Chess.OpenSeal.slnx
 
 Releases: push a `vX.Y.Z` tag and `publish.yml` tests, packs and pushes to nuget.org.
 
+## Support
+
+The library is free to use. If it is useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/th3snark) or
+[buy me a coffee](https://buymeacoffee.com/th3snark); it is a voluntary tip and nothing is given in return.
+
 ## Licence
 
 GNU General Public License, version 2 or (at your option) any later version. This code is derived from
