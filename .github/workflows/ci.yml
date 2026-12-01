@@ -23,6 +23,8 @@ jobs:
         os: [ubuntu-24.04, ubuntu-26.04, windows-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0  # the version check compares with the release tags
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: |
@@ -45,4 +47,8 @@ jobs:
             exit 1
           fi
       - name: Pack
-        run: dotnet pack src/E2e4.Chess.OpenSeal/E2e4.Chess.OpenSeal.csproj --configuration Release --no-build
+        run: dotnet pack src/E2e4.Chess.OpenSeal/E2e4.Chess.OpenSeal.csproj --configuration Release --no-build --output artifacts
+      - name: Check the version
+        if: matrix.os == 'ubuntu-24.04'
+        shell: pwsh
+        run: eng/Check-Version.ps1 -Package artifacts
